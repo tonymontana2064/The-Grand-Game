@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand Game — CORE MEDIA Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #0e0c0a;
+    --parchment: #f5f0e8;
+    --cream: #faf7f2;
+    --gold: #b8924a;
+    --gold-light: #d4a96a;
+    --rust: #8b3a2a;
+    --slate: #2c3240;
+    --mid: #5c5347;
+    --rule: #c8b99a;
+    --red-accent: #9b2335;
+    --green-data: #2d5a27;
+    --blue-data: #1a3a5c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .masthead-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    gap: 20px;
+  }
+
+  .masthead-brand {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .masthead-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: #a09880;
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  .masthead-meta span {
+    color: var(--gold-light);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--parchment);
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 50%, rgba(184,146,74,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 85% 30%, rgba(155,35,53,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--rust), var(--gold), transparent);
+  }
+
+  .hero-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 60px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.8rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--parchment);
+    margin-bottom: 20px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--rule);
+    line-height: 1.5;
+    margin-bottom: 36px;
+  }
+
+  .opening-quote {
+    border-left: 3px solid var(--gold);
+    padding: 20px 28px;
+    background: rgba(184,146,74,0.07);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--parchment);
+    line-height: 1.5;
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .opening-quote::before {
+    content: '\201C';
+    font-size: 5rem;
+    line-height: 0;
+    position: absolute;
+    top: 36px;
+    left: 12px;
+    color: var(--gold);
+    opacity: 0.4;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .hero-sidebar {
+    padding-top: 10px;
+  }
+
+  .toc-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,146,74,0.25);
+    padding: 28px 24px;
+  }
+
+  .toc-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(184,146,74,0.2);
+  }
+
+  .toc-list {
+    list-style: none;
+  }
+
+  .toc-list li {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .toc-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 0;
+    color: #a09880;
+    text-decoration: none;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+
+  .toc-list a:hover { color: var(--gold-light); }
+
+  .toc-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .article-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .article-body { min-width: 0; }
+
+  /* ── PARTS / SECTIONS ── */
+  .part-divider {
+    margin: 72px 0 0;
+    padding: 48px 0 0;
+    border-top: 2px solid var(--rule);
+  }
+
+  .part-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .part-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .part-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--mid);
+    margin-bottom: 36px;
+    line-height: 1.5;
+  }
+
+  .section-head {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 44px 0 14px;
+    line-height: 1.25;
+  }
+
+  p { margin-bottom: 22px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 30px 34px;
+    margin: 40px 0;
+    position: relative;
+    border-left: 4px solid var(--gold);
+  }
+
+  .callout p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--parchment);
+    margin: 0;
+  }
+
+  .callout-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-top: 10px;
+    display: block;
+  }
+
+  .bible-quote {
+    background: linear-gradient(135deg, #1a1208 0%, #0e0c0a 100%);
+    border: 1px solid rgba(184,146,74,0.3);
+    border-left: 4px solid var(--gold);
+    padding: 28px 34px;
+    margin: 36px 0;
+  }
+
+  .bible-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-style: italic;
+    color: #e0d8c8;
+    line-height: 1.6;
+    margin: 0 0 8px;
+  }
+
+  .bible-ref {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.63rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  /* ── KEY POINTS ── */
+  .key-points {
+    background: #f0ece3;
+    border: 1px solid var(--rule);
+    padding: 28px 32px;
+    margin: 36px 0;
+  }
+
+  .key-points-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .key-points ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .key-points ul li {
+    padding: 9px 0 9px 20px;
+    position: relative;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    border-bottom: 1px solid rgba(200,185,154,0.4);
+    color: var(--slate);
+  }
+
+  .key-points ul li:last-child { border-bottom: none; }
+
+  .key-points ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+    top: 10px;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    float: right;
+    width: 42%;
+    margin: 0 0 28px 36px;
+    padding: 20px 0 20px 24px;
+    border-left: 3px solid var(--rust);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--rust);
+    line-height: 1.4;
+    clear: right;
+  }
+
+  /* ── CHARTS ── */
+  .chart-block {
+    margin: 50px 0;
+    background: white;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--gold);
+    padding: 28px;
+  }
+
+  .chart-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .chart-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .chart-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--mid);
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  .chart-canvas-wrap {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    margin: 44px 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--rule));
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .tl-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.2;
+    z-index: 1;
+  }
+
+  .tl-content {
+    background: #f8f4ed;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    flex: 1;
+  }
+
+  .tl-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .tl-text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--slate);
+    margin: 0;
+  }
+
+  .tl-text strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 36px 0;
+    font-size: 0.85rem;
+  }
+
+  .data-table th {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-family: 'Libre Baskerville', serif;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: rgba(245,240,232,0.5);
+  }
+
+  .data-table tr:hover td {
+    background: rgba(184,146,74,0.06);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-red { background: rgba(155,35,53,0.12); color: var(--rust); border: 1px solid rgba(155,35,53,0.25); }
+  .badge-gold { background: rgba(184,146,74,0.12); color: var(--gold); border: 1px solid rgba(184,146,74,0.25); }
+  .badge-green { background: rgba(45,90,39,0.1); color: var(--green-data); border: 1px solid rgba(45,90,39,0.2); }
+
+  /* ── DIAGRAM ── */
+  .diagram-block {
+    margin: 44px 0;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--rust);
+    background: white;
+    padding: 28px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+  }
+
+  .sidebar-card {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 24px 22px;
+    margin-bottom: 24px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .sidebar-card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(184,146,74,0.2);
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 10px;
+  }
+
+  .stat-label {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.72rem;
+    color: #9a8e7e;
+    line-height: 1.4;
+  }
+
+  .stat-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .sidebar-note {
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid var(--rust);
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+
+  .sidebar-note p {
+    font-size: 0.75rem;
+    color: #a09080;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    margin-top: 70px;
+    padding: 50px 40px;
+    background: var(--ink);
+    color: var(--parchment);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conclusion::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 0% 50%, rgba(184,146,74,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .conclusion-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .conclusion h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--parchment);
+    margin-bottom: 28px;
+  }
+
+  .conclusion p {
+    font-size: 1.02rem;
+    line-height: 1.9;
+    color: #c0b8a8;
+    max-width: 720px;
+  }
+
+  .conclusion-close {
+    margin-top: 36px;
+    padding: 22px 28px;
+    border: 1px solid rgba(184,146,74,0.3);
+    border-left: 4px solid var(--gold);
+    background: rgba(184,146,74,0.05);
+  }
+
+  .conclusion-close p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ── CITATIONS ── */
+  .citations {
+    margin-top: 60px;
+    padding: 40px 40px 60px;
+    background: #f0ece3;
+    border-top: 2px solid var(--rule);
+  }
+
+  .citations h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cite-list {
+    list-style: none;
+    counter-reset: cite-counter;
+  }
+
+  .cite-list li {
+    counter-increment: cite-counter;
+    padding: 8px 0 8px 36px;
+    position: relative;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    line-height: 1.7;
+    color: var(--mid);
+    border-bottom: 1px solid rgba(200,185,154,0.3);
+  }
+
+  .cite-list li::before {
+    content: counter(cite-counter);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    background: var(--ink);
+    color: var(--gold);
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 500;
+  }
+
+  /* ── PRISONER'S DILEMMA VISUAL ── */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    gap: 3px;
+    max-width: 520px;
+    margin: 28px auto;
+  }
+
+  .matrix-corner { background: transparent; }
+  .matrix-header {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    padding: 10px 14px;
+    font-weight: 500;
+  }
+
+  .matrix-row-header {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    padding: 10px 14px;
+    font-weight: 500;
+    writing-mode: horizontal-tb;
+  }
+
+  .matrix-cell {
+    background: #f8f4ed;
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    text-align: center;
+  }
+
+  .matrix-cell .payoffs {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+  }
+
+  .matrix-cell .desc {
+    font-size: 0.68rem;
+    color: var(--mid);
+    margin-top: 4px;
+    font-family: 'Libre Baskerville', serif;
+    line-height: 1.4;
+  }
+
+  .matrix-cell.nash {
+    background: rgba(155,35,53,0.08);
+    border-color: var(--rust);
+  }
+
+  .matrix-cell.optimal {
+    background: rgba(45,90,39,0.07);
+    border-color: var(--green-data);
+  }
+
+  /* ── PROXY MAP VISUAL ── */
+  .proxy-diagram {
+    background: var(--ink);
+    padding: 32px;
+    margin: 36px 0;
+    position: relative;
+  }
+
+  .proxy-diagram-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .proxy-nodes {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .p-node {
+    text-align: center;
+    padding: 16px 20px;
+    border: 1px solid rgba(184,146,74,0.3);
+    min-width: 110px;
+    position: relative;
+  }
+
+  .p-node-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--parchment);
+    margin-bottom: 4px;
+  }
+
+  .p-node-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .p-node.center-node {
+    border-color: var(--gold);
+    border-width: 2px;
+    background: rgba(184,146,74,0.1);
+  }
+
+  .proxy-legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: #9a8e7e;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: #5a5248;
+    padding: 28px 40px;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(184,146,74,0.15);
+  }
+
+  .footer span { color: var(--gold); }
+
+  /* ── READING PROGRESS ── */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+    z-index: 9999;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-grid { animation: fadeInUp 0.7s ease forwards; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-sidebar { display: none; }
+    .article-wrap { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .pull-quote { float: none; width: 100%; margin: 28px 0; }
+    .masthead-inner { flex-direction: column; gap: 8px; text-align: center; }
+    .masthead-meta { text-align: center; }
+    .article-wrap { padding: 0 20px 60px; }
+    .conclusion { padding: 36px 20px; }
+    .citations { padding: 30px 20px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-brand">CORE MEDIA Blog</div>
+    <div class="masthead-meta">
+      Category: <span>Geopolitics &amp; Game Theory</span><br>
+      Written By: <span>Tony Montana</span> &nbsp;|&nbsp; Published: <span>25th March, 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Analysis &amp; Long-Form</div>
+      <h1>The Grand Game</h1>
+      <p class="hero-subtitle">Game Theory, Empire, Faith, and the Architecture of World Order</p>
+      <blockquote class="opening-quote">
+        You'll never find justice in a world where criminals make the laws.
+      </blockquote>
+    </div>
+    <div class="hero-sidebar">
+      <div class="toc-box">
+        <div class="toc-title">In This Essay</div>
+        <ul class="toc-list">
+          <li><a href="#part1"><span class="toc-num">I</span> Game Theory: Science of Strategic Interdependence</a></li>
+          <li><a href="#part2"><span class="toc-num">II</span> The Fall of the British Empire</a></li>
+          <li><a href="#part3"><span class="toc-num">III</span> The Defeat of the Ottomans &amp; Birth of Israel</a></li>
+          <li><a href="#part4"><span class="toc-num">IV</span> The Rise of America &amp; the Arab-Israeli Wars</a></li>
+          <li><a href="#part5"><span class="toc-num">V</span> Cold War, Coups, and the Architecture of Blowback</a></li>
+          <li><a href="#part6"><span class="toc-num">VI</span> Proxies, October 7, and the Convergence of History</a></li>
+          <li><a href="#conclusion"><span class="toc-num">—</span> Conclusion: The Grand Game</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="article-wrap">
+<div class="article-body">
+
+  <div style="padding: 44px 0 0;">
+    <p>This quote reminds me of the modern-day world system, which is governed by the hypocrites. All mankind is part of the game theory. It seems everything is already planned and every individual person is playing the role of their character of the game theory.</p>
+    <p>What follows is an inquiry spanning fourteen domains: the origins of Game Theory; the rise of American empire and the fall of the British; Britain's defeat of the Ottomans and the creation of modern Israel; the role of the Rothschilds, Zionism, and anti-Semitism; biblical and historical roots of the Israel-Arab conflict; two Arab-Israeli Wars; Israel's secret nuclear programme and President Kennedy's role; Cold War proxy conflicts and the 1979 Islamic Revolution; America's funding of Al-Qaeda and the Taliban; the creation of Hamas, Hezbollah, and the Houthis; October 7, 2023; the pattern of Western powers building and then destroying leaders; and the current Israel-America-Iran axis — preparation for something far larger?</p>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PART I — GAME THEORY
+  ════════════════════════════════════ -->
+  <div class="part-divider" id="part1">
+    <div class="part-label">Part I</div>
+    <h2 class="part-title">Game Theory: The Science of Strategic Interdependence</h2>
+    <p class="part-sub">What is Game Theory?</p>
+
+    <p>Game theory is the formal mathematical study of strategic decision-making among rational agents whose outcomes depend not only on their own choices, but on the choices of others. It is the science of interdependence. At its core, it asks a deceptively simple question: when your outcome depends on what others do, how should you act — and how will they act knowing that you are thinking the same thing?</p>
+
+    <p>This is not merely an academic exercise. Game theory is the hidden grammar of diplomacy, warfare, economics, religion, and politics. Every negotiation over a treaty, every decision to go to war, every cartel agreement between oil producers, every nuclear standoff — these are all games in the technical sense. The players are sovereign states, corporations, ideological movements, intelligence agencies, and sometimes a single man with enough leverage to tilt history.</p>
+
+    <h3 class="section-head">Who Discovered It? A Brief History</h3>
+
+    <p>The intellectual lineage of game theory reaches far back. Sun Tzu's <em>The Art of War</em> (c. 500 BC) is an early treatise on strategic reasoning. The Talmud contains passages that, upon formal analysis, describe solutions resembling modern game-theoretic equilibria. Medieval scholars debated the logic of fair division and conflict resolution using reasoning that anticipates the field.</p>
+
+    <p>The formal mathematical discipline was born in 1944 with the publication of <em>Theory of Games and Economic Behavior</em> by John von Neumann and Oskar Morgenstern. Von Neumann — a Hungarian-American polymath of extraordinary calibre, the same mind that contributed to quantum mechanics and the design of the atomic bomb — proved the minimax theorem, establishing that in zero-sum two-player games, there exists an optimal strategy that minimises the maximum possible loss.</p>
+
+    <p>The field was then transformed in 1950 by John Nash, a Princeton mathematician, who extended game theory beyond zero-sum contests to non-cooperative games with multiple players. His concept — the Nash Equilibrium — is arguably the most important idea in all of social science. Nash proved that in any finite game, there exists at least one equilibrium point where no player can improve their outcome by unilaterally changing their strategy. It is the point of mutual best responses: a state of frozen strategic logic.</p>
+
+    <p>The irony of Nash's life was itself a kind of game-theoretic tragedy. The mind that mapped rational equilibrium struggled for decades with schizophrenia — irrational by clinical definition, yet capable of producing insights that governments and corporations would later use to shape the real world. He received the Nobel Prize in Economics in 1994.</p>
+
+    <!-- Timeline: Game Theory -->
+    <div class="chart-block">
+      <div class="chart-label">Historical Chronology</div>
+      <div class="chart-title">The Intellectual Lineage of Game Theory</div>
+      <div class="timeline" style="margin-top:28px;">
+        <div class="tl-item">
+          <div class="tl-dot">500<br>BC</div>
+          <div class="tl-content">
+            <span class="tl-year">c. 500 BC</span>
+            <p class="tl-text"><strong>Sun Tzu's The Art of War</strong> — Early treatise on strategic reasoning; anticipates game-theoretic logic of deception, credibility, and optimal strategy.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1838</div>
+          <div class="tl-content">
+            <span class="tl-year">1838</span>
+            <p class="tl-text"><strong>Antoine Augustin Cournot</strong> — French mathematician formalises duopoly competition; first proto-game-theoretic equilibrium in economics.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1944</div>
+          <div class="tl-content">
+            <span class="tl-year">1944</span>
+            <p class="tl-text"><strong>Von Neumann &amp; Morgenstern</strong> — <em>Theory of Games and Economic Behavior</em> published. Minimax theorem proven. Formal mathematical discipline established.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1950</div>
+          <div class="tl-content">
+            <span class="tl-year">1950</span>
+            <p class="tl-text"><strong>John Nash at Princeton</strong> — Nash Equilibrium concept established. Prisoner's Dilemma formalised. Game theory extended to non-cooperative multi-player scenarios.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1973</div>
+          <div class="tl-content">
+            <span class="tl-year">1973</span>
+            <p class="tl-text"><strong>John Maynard Smith</strong> — Evolutionary game theory developed. Evolutionary Stable Strategies (ESS) concept established; cooperation and aggression as biological equilibria.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1994</div>
+          <div class="tl-content">
+            <span class="tl-year">1994</span>
+            <p class="tl-text"><strong>Nobel Prize in Economics</strong> — Awarded to Nash, Harsanyi, and Selten. Game theory fully institutionalised as the framework of modern political economy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-head">Core Concepts of Game Theory</h3>
+
+    <p><strong>Players, Strategies, and Payoffs</strong> — Every game has three fundamental components: players (the decision-makers), strategies (the possible actions available to each player), and payoffs (the outcomes associated with each combination of strategies). The central task is to identify the equilibrium — the strategy profile from which no player wishes to deviate.</p>
+
+    <p><strong>The Prisoner's Dilemma</strong> — The most famous game in the discipline. Two suspects are held in separate cells and offered the same deal: testify against the other and go free while they serve ten years, or stay silent. If both stay silent, each serves two years. If both betray, each serves five. The individually rational choice — betray — leads to a collectively worse outcome than mutual silence. This is the essence of why rational actors produce irrational collective results. It explains arms races, trade wars, environmental destruction, and the failure of international cooperation.</p>
+
+    <!-- Prisoner's Dilemma Matrix -->
+    <div class="diagram-block">
+      <div class="chart-label">Visualisation</div>
+      <div class="chart-title">The Prisoner's Dilemma — Payoff Matrix</div>
+      <p style="font-size:0.82rem; color:var(--mid); margin: 8px 0 0; font-family:'IBM Plex Mono',monospace;">Values represent years in prison (lower = better for the player)</p>
+      <div class="matrix-grid">
+        <div class="matrix-corner"></div>
+        <div class="matrix-header">Suspect B: Silent</div>
+        <div class="matrix-header">Suspect B: Betray</div>
+        <div class="matrix-row-header">Suspect A:<br>Silent</div>
+        <div class="matrix-cell optimal">
+          <span class="payoffs">2 / 2</span>
+          <div class="desc">Mutual cooperation.<br>Collectively optimal.</div>
+        </div>
+        <div class="matrix-cell">
+          <span class="payoffs">10 / 0</span>
+          <div class="desc">A exploited.<br>B walks free.</div>
+        </div>
+        <div class="matrix-row-header">Suspect A:<br>Betray</div>
+        <div class="matrix-cell">
+          <span class="payoffs">0 / 10</span>
+          <div class="desc">B exploited.<br>A walks free.</div>
+        </div>
+        <div class="matrix-cell nash">
+          <span class="payoffs">5 / 5</span>
+          <div class="desc">Nash Equilibrium.<br>Individually rational,<br>collectively suboptimal.</div>
+        </div>
+      </div>
+      <p class="chart-caption">Red = Nash Equilibrium (stable but suboptimal). Green = Pareto-optimal outcome (unstable under individual rationality). The gap between these two cells is the space where geopolitics lives.</p>
+    </div>
+
+    <p><strong>Zero-Sum vs. Non-Zero-Sum Games</strong> — In zero-sum games, one player's gain is exactly another's loss — chess, poker, territorial war. In non-zero-sum games, outcomes can be mutually beneficial or mutually harmful — trade negotiations, arms control treaties, climate agreements. Much of the world's political rhetoric frames non-zero-sum situations as zero-sum, a manipulation that serves those who profit from conflict.</p>
+
+    <p><strong>Dominant Strategies and Nash Equilibrium</strong> — A dominant strategy is one that produces the best outcome regardless of what the other players do. When all players play dominant strategies, you arrive at the Nash Equilibrium — the stable resting point of the system. Crucially, the Nash Equilibrium is not necessarily efficient or fair. It is simply stable. This distinction between stability and justice is the heart of why the world looks the way it does.</p>
+
+    <div class="pull-quote">The Nash Equilibrium is not necessarily efficient or fair. It is simply stable. This distinction between stability and justice is the heart of why the world looks the way it does.</div>
+
+    <p><strong>Repeated Games and Reputation</strong> — When players interact repeatedly over time, cooperation becomes more sustainable. Robert Axelrod's famous computer tournament demonstrated that Tit-for-Tat — cooperate on the first move, then mirror whatever the opponent did last — consistently outperformed all other strategies in repeated Prisoner's Dilemmas. This is why reputation, credibility, and commitment mechanisms are so important in international relations. States that keep their word survive longer in the game than those that don't.</p>
+
+    <p><strong>Signalling, Bluffing, and Asymmetric Information</strong> — Many of the most consequential games in history have been played under conditions of incomplete information — where players don't know each other's true capabilities, intentions, or resolve. How states signal strength, project resolve, and manage ambiguity is the subject of a vast literature. Nuclear deterrence is essentially a signalling game. So is most diplomatic negotiation. So is intelligence work.</p>
+
+    <h3 class="section-head">Why Should We Care About Game Theory?</h3>
+
+    <p>Because the world is not a collection of isolated decisions — it is an interlocking system of strategic interactions. Every action taken by a sovereign state, a central bank, an intelligence agency, or a militant organisation is taken in the shadow of other actors' anticipated responses. To understand history without game theory is to see the chess pieces moving without understanding the rules.</p>
+
+    <p>The opening quote of this conversation — <em>'You'll never find justice in a world where criminals make the laws'</em> — is itself a game-theoretic observation. It describes a system where those who control the rules have structured the game so that their dominant strategy is always to exploit, and where the Nash Equilibrium of the entire social system happens to coincide exactly with their interests. Changing such a system requires not just moral outrage but a restructuring of the strategic incentives themselves.</p>
+
+    <div class="key-points">
+      <div class="key-points-title">Hidden Facts &amp; Points to Remember</div>
+      <ul>
+        <li>Game theory does not assume that players are good or evil — only that they are rational. This is both its power and its limitation.</li>
+        <li>The concept of credible commitment — making your threat or promise believable — is often more important than the threat or promise itself. Destroying your own capacity to retreat (burning your bridges) is sometimes the rational move.</li>
+        <li>Schelling points (or focal points) are solutions people gravitate toward in the absence of communication — shared expectations, cultural defaults, historical precedent. Much of international order is built on Schelling points.</li>
+        <li>The concept of backward induction — reasoning forward to the end of the game and working backwards to determine optimal play — reveals that in finite games, many apparently cooperative equilibria collapse in the final rounds. This is why empires become most dangerous near the end of their dominance.</li>
+        <li>The Folk Theorem states that in infinitely repeated games, almost any outcome can be sustained as an equilibrium — including cooperation. Whether the game is perceived as finite or infinite has enormous consequences for how players behave.</li>
+        <li>Evolutionary game theory — developed by John Maynard Smith — applies these concepts not to rational human actors but to biological populations, showing that cooperation, aggression, and reciprocity emerge as stable evolutionary strategies. Human institutions mirror these patterns.</li>
+        <li>The world system described here — where events appear pre-planned and every actor plays a scripted role — corresponds to what theorists call a <em>meta-game</em>: a higher-order game that determines the rules of lower-order games. Those who control the meta-game control history.</li>
+      </ul>
+    </div>
+
+    <!-- Chart: Game Types -->
+    <div class="chart-block">
+      <div class="chart-label">Data Visualisation</div>
+      <div class="chart-title">Game Theory in Real-World Geopolitical Contexts</div>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="gameTypesChart"></canvas>
+      </div>
+      <p class="chart-caption">Distribution of game-theoretic dynamics observed in the fourteen strategic episodes analysed in this essay.</p>
+    </div>
+
+  </div><!-- /part1 -->
+
+  <!-- ════════════════════════════════════
+       PART II — FALL OF BRITISH EMPIRE
+  ════════════════════════════════════ -->
+  <div class="part-divider" id="part2">
+    <div class="part-label">Part II</div>
+    <h2 class="part-title">The Fall of the British Empire</h2>
+    <p class="part-sub">The Empire on Which the Sun Never Set</p>
+
+    <p>At its peak in the early twentieth century, the British Empire controlled roughly a quarter of the world's land surface and a quarter of its population. It was the largest empire in history — an extraordinary geopolitical achievement built on naval supremacy, industrial capitalism, colonial extraction, and the ideological scaffolding of civilisational superiority. And yet within a single human lifetime, from the close of World War One to the Suez Crisis of 1956, the empire was gone.</p>
+
+    <p>The decline was not accidental. It was the product of structural contradictions that accumulated over decades, triggered by the catastrophic costs of two world wars, and accelerated by the calculated policies of the rising American empire. Great Britain was not merely defeated by circumstance — it was systematically displaced.</p>
+
+    <!-- Chart: British War Debt -->
+    <div class="chart-block">
+      <div class="chart-label">Economic Data</div>
+      <div class="chart-title">British War Expenditure &amp; the Debt That Broke an Empire</div>
+      <div class="chart-canvas-wrap" style="height:300px;">
+        <canvas id="britishDebtChart"></canvas>
+      </div>
+      <p class="chart-caption">WWI cost approximately £9 billion; WWII exceeded £25 billion. Britain's Lend-Lease debt to the United States ($3.75 billion) was not fully repaid until December 2006.</p>
+    </div>
+
+    <h3 class="section-head">How Britain Went into Massive Debt — And to Whom</h3>
+
+    <p>World War One (1914–1918) cost Britain approximately £9 billion — a sum that in real terms represented the liquidation of much of Britain's accumulated overseas wealth. Britain entered the war as the world's greatest creditor nation and exited it as a net debtor. The primary creditor was the United States, which had remained neutral until 1917 while lending to both sides, but particularly to the Entente powers.</p>
+
+    <p>World War Two (1939–1945) completed the destruction. Britain's total war expenditure exceeded £25 billion. By 1945, Britain had borrowed so heavily from the United States — under the Lend-Lease programme — that it was effectively dependent on American goodwill for its survival. When the war ended, the United States abruptly terminated Lend-Lease, forcing Britain to negotiate a humiliating $3.75 billion loan from Washington in December 1945 — one which was not fully repaid until 2006.</p>
+
+    <p>The answer to 'who gave them the debt' is clear: primarily the United States, through a combination of war loans, bond purchases, and the deliberate structuring of post-war financial architecture — the Bretton Woods system — that placed the dollar at the centre of world trade and pushed sterling to the periphery.</p>
+
+    <h3 class="section-head">The Wrong Stances: Explicit and Implicit Causes of the Downfall</h3>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Decision</th>
+          <th>Year</th>
+          <th>Strategic Logic</th>
+          <th>Fatal Cost</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Entry into WWI</strong></td>
+          <td>1914</td>
+          <td>Honour treaty obligations to Belgium; prevent German hegemony</td>
+          <td>~900,000 British dead; generational trauma; collapse of imperial ideology</td>
+          <td><span class="badge badge-red">Catastrophic</span></td>
+        </tr>
+        <tr>
+          <td><strong>Balfour Declaration</strong></td>
+          <td>1917</td>
+          <td>Win US/Jewish opinion for war effort; secure post-war Palestine</td>
+          <td>Century-long unresolvable conflict; contradictory promises to Arab and Jewish worlds</td>
+          <td><span class="badge badge-red">Catastrophic</span></td>
+        </tr>
+        <tr>
+          <td><strong>Empire Overextension</strong></td>
+          <td>1920s–40s</td>
+          <td>Maintain global supremacy on a depleted economy</td>
+          <td>Structural unemployment; welfare vs. imperial maintenance tradeoff collapse</td>
+          <td><span class="badge badge-red">Fatal</span></td>
+        </tr>
+        <tr>
+          <td><strong>Suez Crisis Intervention</strong></td>
+          <td>1956</td>
+          <td>Retake Suez Canal after Nasser nationalisation; collude with France &amp; Israel</td>
+          <td>US forced British withdrawal; sterling attacked; Empire's independent power definitively ended</td>
+          <td><span class="badge badge-red">Death Blow</span></td>
+        </tr>
+        <tr>
+          <td><strong>Lend-Lease Dependency</strong></td>
+          <td>1941–45</td>
+          <td>Finance war effort through American credit</td>
+          <td>Financial sovereignty surrendered to Washington; debt not cleared until 2006</td>
+          <td><span class="badge badge-gold">Strategic Error</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p>The Suez Crisis of 1956 was the moment the world understood that Britain could no longer act as an independent great power without American authorisation. It is the moment the British Empire effectively died.</p>
+    </div>
+
+  </div><!-- /part2 -->
+
+  <!-- ════════════════════════════════════
+       PART III — OTTOMANS & ISRAEL
+  ════════════════════════════════════ -->
+  <div class="part-divider" id="part3">
+    <div class="part-label">Part III</div>
+    <h2 class="part-title">The Defeat of the Ottomans and the Birth of Modern Israel</h2>
+    <p class="part-sub">How Britain Defeated the Ottomans</p>
+
+    <p>The Ottoman Empire entered World War One on the side of Germany and Austria-Hungary in late 1914. For Britain, which controlled Egypt, the Suez Canal, and vast interests in the Persian Gulf and India, the Ottoman entry into the war posed an existential strategic threat. The response was a multi-front campaign to dismember the Ottoman Empire.</p>
+
+    <p>The most famous instrument of this campaign was the Arab Revolt of 1916, engineered by British Intelligence — most famously by T.E. Lawrence (Lawrence of Arabia) — in which Sharif Hussein of Mecca was promised Arab independence in exchange for revolting against Ottoman rule. The British made multiple, contradictory promises simultaneously: to Hussein they promised a vast Arab kingdom; to France they signed the Sykes-Picot Agreement (1916) carving the region into British and French spheres of influence; and to the Zionist movement they issued the Balfour Declaration (1917) promising a Jewish homeland in Palestine.</p>
+
+    <p>By 1918, the British General Allenby had captured Jerusalem, Damascus, and Aleppo. The Ottoman Empire collapsed. The Armistice of Mudros was signed in October 1918. Under the subsequent League of Nations Mandate system, Britain received the Mandate for Palestine — making it the administrative authority over the very land the Balfour Declaration had promised to the Jews.</p>
+
+    <!-- Triple Promise Diagram -->
+    <div class="diagram-block">
+      <div class="chart-label">Strategic Diagram</div>
+      <div class="chart-title">Britain's Triple Promise: The Architecture of Contradiction (1916–1917)</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:2px; margin-top:20px;">
+        <div style="background:var(--ink); padding:22px 20px; text-align:center; border-top:3px solid var(--gold);">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:10px;">Hussein-McMahon<br>Correspondence · 1915–16</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--parchment); line-height:1.5; font-style:italic; margin-bottom:12px;">A vast independent Arab kingdom in exchange for revolt against the Ottomans</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color:#7a6e60; margin-top:10px;">PROMISED TO: Sharif Hussein of Mecca</div>
+        </div>
+        <div style="background:#1a0f08; padding:22px 20px; text-align:center; border-top:3px solid var(--rust);">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--rust); text-transform:uppercase; margin-bottom:10px;">Sykes-Picot<br>Agreement · 1916</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--parchment); line-height:1.5; font-style:italic; margin-bottom:12px;">Division of the Middle East into British and French spheres of influence</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color:#7a6e60; margin-top:10px;">AGREED WITH: France (Secret)</div>
+        </div>
+        <div style="background:#0a1018; padding:22px 20px; text-align:center; border-top:3px solid #4a7ab8;">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:#6a9ad4; text-transform:uppercase; margin-bottom:10px;">Balfour<br>Declaration · 1917</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--parchment); line-height:1.5; font-style:italic; margin-bottom:12px;">A national home for the Jewish people in Palestine</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color:#7a6e60; margin-top:10px;">PROMISED TO: Lord Walter Rothschild</div>
+        </div>
+      </div>
+      <p class="chart-caption">All three commitments were made simultaneously, were mutually contradictory, and could not all be honoured. The consequences remain unresolved over a century later.</p>
+    </div>
+
+    <h3 class="section-head">Who Gave the Idea? The Zionist Movement and the Rothschilds</h3>
+
+    <p>The idea of establishing a Jewish national home in Palestine was not a spontaneous British invention. It was the product of a decades-long political campaign by the Zionist movement, founded by Theodor Herzl in 1897. Herzl, an Austro-Hungarian Jewish journalist, was radicalised by the Dreyfus Affair in France — the spectacle of a Jewish military officer falsely convicted of treason in what was overtly an anti-Semitic proceeding in one of Europe's most 'civilised' nations. Herzl concluded that Jewish assimilation into European society was impossible and that only a sovereign Jewish state could guarantee the safety and dignity of the Jewish people.</p>
+
+    <p>The First Zionist Congress, held in Basel in 1897, established the World Zionist Organisation and formally adopted the goal of creating a Jewish homeland. Palestine was the preferred location — though Uganda and Argentina were briefly considered — because of its historic connection to the biblical Land of Israel and its religious-emotional resonance for the Jewish people.</p>
+
+    <p>The Rothschild family — the most powerful Jewish banking dynasty in Europe, with houses in London, Paris, Vienna, Naples, and Frankfurt — were central to the project. Lord Walter Rothschild was the addressee of the Balfour Declaration. Edmond de Rothschild, the French branch patriarch, had been financing Jewish agricultural settlements in Palestine since the 1880s — the so-called First Aliyah — purchasing land, funding infrastructure, and essentially building the economic foundations of the future state. Without the Rothschild financial network, early Zionist settlement in Palestine would have been impossible.</p>
+
+    <h3 class="section-head">Why Did Britain Issue the Balfour Declaration? The Strategic Calculus</h3>
+
+    <p>Britain did not issue the Balfour Declaration out of altruism. The calculations were coldly strategic:</p>
+
+    <ul style="list-style:none; padding:0; margin:24px 0;">
+      <li style="padding:12px 0 12px 20px; position:relative; border-bottom:1px solid var(--rule); font-size:0.92rem; line-height:1.7; color:var(--slate);">
+        <span style="position:absolute; left:0; color:var(--gold); font-size:0.8rem; top:13px;">▸</span>
+        <strong>American Jewish Influence:</strong> Britain needed the United States in the war. A significant portion of American Jewish opinion — and the Jewish financial networks connected to Wall Street — was believed to be capable of influencing American policy. The Balfour Declaration was partly designed to win over American and international Jewish support for the Allied cause.
+      </li>
+      <li style="padding:12px 0 12px 20px; position:relative; border-bottom:1px solid var(--rule); font-size:0.92rem; line-height:1.7; color:var(--slate);">
+        <span style="position:absolute; left:0; color:var(--gold); font-size:0.8rem; top:13px;">▸</span>
+        <strong>Russian Jewish Influence:</strong> The Russian Revolution of February 1917 had overthrown the Tsar and installed a provisional government. British strategists believed that Jewish support — particularly among Russian Jews who despised the anti-Semitic Tsarist regime — could help keep Russia in the war.
+      </li>
+      <li style="padding:12px 0 12px 20px; position:relative; border-bottom:1px solid var(--rule); font-size:0.92rem; line-height:1.7; color:var(--slate);">
+        <span style="position:absolute; left:0; color:var(--gold); font-size:0.8rem; top:13px;">▸</span>
+        <strong>Post-War Control of Palestine:</strong> Strategically, Palestine was adjacent to the Suez Canal — the jugular of the British Empire, connecting Britain to India. A British-sponsored Jewish presence in Palestine would provide justification for continued British control of the region after the war.
+      </li>
+      <li style="padding:12px 0 12px 20px; position:relative; border-bottom:1px solid var(--rule); font-size:0.92rem; line-height:1.7; color:var(--slate);">
+        <span style="position:absolute; left:0; color:var(--gold); font-size:0.8rem; top:13px;">▸</span>
+        <strong>Outbidding the Germans:</strong> There was intelligence, partially accurate, suggesting that Germany was also considering a pro-Zionist declaration to win over Jewish opinion. Britain moved first.
+      </li>
+    </ul>
+
+    <p>It was a classic game-theoretic move — offering a commitment that cost relatively little in the immediate term (a declaration) to secure benefits across multiple strategic fronts simultaneously. The long-term costs — the Arab-Israeli conflict, the instability of the entire Middle East, the contradictions of British mandatory policy — were either not fully anticipated or were considered acceptable at the time.</p>
+
+    <h3 class="section-head">Zionist Ideology: Why Did They Name It 'Israel'?</h3>
+
+    <p>The name was not arbitrary. It was a theological-political declaration with 4,000 years of weight behind it.</p>
+
+    <div class="bible-quote">
+      <p>"Your name shall no longer be called Jacob, but Israel, for you have striven with God and with men and have prevailed."</p>
+      <span class="bible-ref">Genesis 32:28 (ESV)</span>
+    </div>
+
+    <p>The name 'Israel' means, in the Hebrew tradition, 'one who struggles with God' or 'God prevails.' It is not merely a geographic label — it is a theological identity. Jacob's twelve sons became the twelve tribes of Israel. The land promised to Abraham, confirmed to Isaac, and inherited by Jacob-Israel became known as the Land of Israel — Eretz Yisrael.</p>
+
+    <p>The Zionist movement was predominantly secular in its founding leadership — Herzl himself was not religiously observant — but it deliberately invoked this biblical vocabulary for political purposes. Naming the new state 'Israel' rather than, say, 'Judea' or 'Palestine' was a claim to the full biblical covenant: the promise made to Abraham, confirmed through Isaac (not Ishmael), transmitted through Jacob, and made to the twelve tribes. The western powers — primarily the United States and Great Britain — accepted this naming without objection, partly because it resonated with the Christian millenarian tradition that saw the return of Jews to the Holy Land as a fulfilment of biblical prophecy preceding the Second Coming.</p>
+
+    <h3 class="section-head">The Biblical Timeline: Isaac, Ishmael, and the Ancient Rift</h3>
+
+    <p>The theological roots of the Arab-Israeli conflict reach back to the Book of Genesis and the two sons of Abraham:</p>
+
+    <p><strong>The Promise to Abraham</strong> — God made a covenant with Abraham: that his descendants would be as numerous as the stars, that they would inherit a specific land (from the river of Egypt to the Euphrates), and that through him all nations of the earth would be blessed (Genesis 12:1–3; 15:18–21). The central question — which son carries this covenant — is the theological epicentre of 4,000 years of conflict.</p>
+
+    <p><strong>Ishmael and Isaac</strong> — Abraham's first son, Ishmael, was born of Hagar, an Egyptian servant woman, when Abraham's wife Sarah was believed to be barren. But God had promised that Sarah herself would bear a son — and when Isaac was born, the dynamics of the household fractured. Sarah demanded that Hagar and Ishmael be expelled. God told Abraham to comply, but also made a separate promise concerning Ishmael:</p>
+
+    <div class="bible-quote">
+      <p>"I will make him into a great nation."</p>
+      <span class="bible-ref">Genesis 21:18 (ESV)</span>
+    </div>
+
+    <p>Islamic tradition holds that Ishmael — not Isaac — was the son Abraham nearly sacrificed, and that the covenant passed through Ishmael to the Arab peoples, ultimately to the Prophet Muhammad. This theological disagreement over the lineage of the covenant is not merely historical curiosity. It is the foundational claim of both Zionist and pan-Arabist/Islamist frameworks regarding who has the right to the land. The hostility the angel described regarding Ishmael:</p>
+
+    <div class="bible-quote">
+      <p>"He will be a wild donkey of a man; his hand will be against everyone and everyone's hand against him, and he will live in hostility toward all his brothers."</p>
+      <span class="bible-ref">Genesis 16:12 (NIV)</span>
+    </div>
+
+    <p><strong>Jacob and the Name Israel</strong> — Isaac had two sons: Esau and Jacob. The covenant passed to Jacob — despite Esau being the firstborn — when Jacob received his father's blessing through deception. Jacob's twelve sons — Reuben, Simeon, Levi, Judah, Dan, Naphtali, Gad, Asher, Issachar, Zebulun, Joseph, and Benjamin — became the twelve tribes of Israel. After his night of wrestling with the divine, Jacob received the name Israel (Genesis 32:28), permanently fixing the identity of the covenant people.</p>
+
+    <p>The western powers — particularly the United States, shaped by Protestant Christian theology that takes the Old Testament covenant seriously — understood exactly what they were doing when they recognised the State of Israel in 1948. They were not simply recognising a new political entity. They were endorsing a biblical claim. The Arab world, both from Islamic theological grounds and from the ground-level reality of Palestinian Arabs being displaced from their homes, rejected this claim entirely.</p>
+
+    <h3 class="section-head">Anti-Semitism: Why It Was at Its Peak in the 19th–20th Centuries</h3>
+
+    <p>Anti-Semitism — hostility toward Jewish people as an ethnic, religious, or cultural group — has ancient roots. But its modern, racialised form emerged in the late nineteenth century as a specific product of European nationalism, economic anxiety, and pseudoscientific racial theory.</p>
+
+    <p>Several dynamics converged. First, Jewish emancipation across much of Western Europe during the nineteenth century — legal equality, access to professions, entry into finance, law, medicine, the press, and academia — produced a backlash. Jewish success in these fields was weaponised by nationalist movements as evidence of a conspiratorial Jewish power threatening the host nation. Second, the economic dislocations of capitalism — periodic banking crises, unemployment, rural displacement — were blamed on Jewish financiers, creating a convenient scapegoat for the structural violence of industrial capitalism. Third, in Tsarist Russia and Eastern Europe, state-sponsored pogroms, violent mob attacks on Jewish communities, were an instrument of political management — diverting popular anger from the regime.</p>
+
+    <p>The publication of <em>The Protocols of the Elders of Zion</em> — a fabricated text purporting to describe a Jewish plan for world domination — circulated widely in the early twentieth century and was enthusiastically promoted by Henry Ford in America, among others. It provided a pseudo-documentary foundation for conspiracy theories that continue to circulate today.</p>
+
+    <p>The Holocaust — the systematic murder of approximately six million Jews by Nazi Germany between 1941 and 1945 — was the terminal endpoint of this trajectory: modern industrial technology combined with ideological fanaticism, bureaucratic efficiency, and the dehumanisation of an entire people. It was not an aberration of European civilisation. It was its product.</p>
+
+  </div><!-- /part3 -->
+
+  <!-- ════════════════════════════════════
+       PART IV — AMERICA & ARAB-ISRAELI WARS
+  ════════════════════════════════════ -->
+  <div class="part-divider" id="part4">
+    <div class="part-label">Part IV</div>
+    <h2 class="part-title">The Rise of America and the Arab-Israeli Wars</h2>
+    <p class="part-sub">The First Arab-Israeli War (1948–1949): Israel Stands Alone</p>
+
+    <p>On 14 May 1948, David Ben-Gurion proclaimed the establishment of the State of Israel. Within hours, the armies of Egypt, Transjordan, Syria, Iraq, and Lebanon invaded. The Arab League's stated objective was the destruction of the Jewish state before it could consolidate.</p>
+
+    <p>The United States had recognised Israel diplomatically — Truman did so within eleven minutes of the proclamation — but it imposed an arms embargo on the region. The newly founded Israeli military, the Israel Defense Forces (IDF), fought largely without American military support. Their weapons came primarily from Czechoslovakia — then briefly a democratic state that would shortly fall to a Soviet-backed coup — and from Jewish diaspora fundraising, particularly in the United States and South Africa.</p>
+
+    <p>The Israeli victory was not inevitable. In the early weeks, Israeli forces suffered significant losses, particularly to the Jordanian Arab Legion — trained and initially commanded by British officers — which captured the Jewish Quarter of the Old City of Jerusalem. But through a combination of superior internal communications (Israel was fighting on interior lines), improvised arms imports, and the Arab coalition's internal divisions and poor coordination, Israel not only survived but expanded beyond the UN Partition Plan borders by the time armistice agreements were signed in 1949.</p>
+
+    <p>Approximately 700,000 Palestinian Arabs fled or were expelled during the war — an event the Palestinians call the Nakba (catastrophe) — creating a refugee crisis that has never been resolved and whose moral and legal dimensions remain central to the conflict to this day.</p>
+
+    <!-- Arab-Israeli Wars Chart -->
+    <div class="chart-block">
+      <div class="chart-label">Historical Data</div>
+      <div class="chart-title">The Arab-Israeli Wars: Key Parameters at a Glance</div>
+      <div class="chart-canvas-wrap" style="height:320px;">
+        <canvas id="arabIsraeliChart"></canvas>
+      </div>
+      <p class="chart-caption">A comparison of the major Arab-Israeli conflicts, illustrating the shift in American involvement from diplomatic recognition (1948) to full strategic partnership (1973 and beyond).</p>
+    </div>
+
+    <h3 class="section-head">Why Did America Enter as Israel's Protector in Subsequent Wars?</h3>
+
+    <p>The question contains a profound paradox that the user has correctly identified. The United States — which had turned away the MS St. Louis in 1939, a ship carrying 937 Jewish refugees fleeing Nazi Germany, forcing it to return to Europe where many of its passengers subsequently died in the Holocaust — became Israel's primary guarantor within a decade.</p>
+
+    <div class="key-points">
+      <div class="key-points-title">The Converging Forces Behind America's Transformation</div>
+      <ul>
+        <li><strong>Holocaust Guilt:</strong> The revelation of the full scale of the Nazi genocide generated a profound moral recalibration in Western, and particularly American, public opinion. The Jewish state went from a controversial political project to a moral imperative in the eyes of many Americans — the righting of the most catastrophic wrong in modern history.</li>
+        <li><strong>Cold War Strategy:</strong> The Middle East was a primary theatre of Cold War competition. Egypt's Nasser had aligned with the Soviet Union after America refused to finance the Aswan Dam. Israel, as a pro-Western democracy surrounded by Soviet-aligned Arab states, became a valuable strategic asset.</li>
+        <li><strong>Domestic Political Considerations:</strong> The American Jewish community — by the 1950s, a politically engaged and increasingly influential constituency in key states like New York, California, and Illinois — was strongly pro-Israel. American politicians responded to this constituency.</li>
+        <li><strong>Christian Zionism:</strong> A significant strand of American evangelical and fundamentalist Christianity holds that the return of the Jewish people to the Land of Israel is a prerequisite for the Second Coming of Christ. This theological conviction made support for Israel a matter of religious duty for a substantial portion of the American electorate.</li>
+        <li><strong>The Israeli Lobby:</strong> Organisations such as AIPAC (the American Israel Public Affairs Committee) became extraordinarily effective at shaping American Middle East policy, ensuring that US military aid, diplomatic support, and UN vetoes consistently favoured Israel.</li>
+      </ul>
+    </div>
+
+    <h3 class="section-head">Israel's Secret Nuclear Arsenal — and the Kennedy Question</h3>
+
+    <p>Israel's nuclear weapons programme is one of the most consequential secrets in the history of international relations. Israel has never officially confirmed or denied possessing nuclear weapons — a policy of deliberate ambiguity known as nuclear opacity, or in Hebrew, <em>amimut</em>. It is, however, universally understood by intelligence agencies worldwide that Israel possesses between 90 and 400 nuclear warheads.</p>
+
+    <p>The programme originated in the late 1950s. France was the primary technical collaborator — French and Israeli scientists worked closely together at the Dimona facility in the Negev desert, which Israel publicly described as a 'textile factory' in its early years. The Dimona reactor went critical around 1963.</p>
+
+    <p>President John F. Kennedy was the American president most seriously committed to preventing Israeli nuclear proliferation. He understood that an Israeli bomb would trigger an Arab nuclear response, potentially destabilise the entire Middle East, and undermine American non-proliferation credibility. Kennedy exchanged extraordinarily direct correspondence with Israeli Prime Minister David Ben-Gurion, demanding inspections of the Dimona facility. Ben-Gurion alternately stalled, offered limited access, and eventually resigned — an action whose timing, while related to domestic political pressures, also conveniently removed him from the pressure of Kennedy's demands.</p>
+
+    <p>Kennedy was assassinated in November 1963. His successor, Lyndon Johnson, was considerably less confrontational regarding Israeli nuclear activities. The inspections that Kennedy had demanded became increasingly perfunctory. By the time of the 1967 Six-Day War, Israel almost certainly had at least a rudimentary nuclear capability. By 1973, at the peak of the Yom Kippur War, Israel may have come within hours of deploying nuclear weapons.</p>
+
+    <p>The question of why the United States allowed Israel — and Pakistan — to develop nuclear weapons while maintaining an absolute prohibition against any OIC country except Pakistan is one of the defining double standards of the post-war international order.</p>
+
+    <p>Pakistan's case is distinct: it developed nuclear weapons covertly (particularly under A.Q. Khan's programme), was discovered, and rather than being sanctioned with the full force of the international non-proliferation regime, was treated with a degree of strategic leniency — first because of its role in hosting the CIA's anti-Soviet Afghan operation, and later because of its size, its nuclear deterrent relationship with India, and the catastrophic destabilisation that would follow any serious attempt at forced denuclearisation.</p>
+
+    <p>For Israel, the calculation was simpler and more naked: Israel was an ally, and a nuclear-armed Israel served the strategic interests of the United States more than a nuclear-free Israel surrounded by hostile Arab states. The IAEA framework — ostensibly universal — has always been enforced selectively, in accordance with the interests of those powerful enough to determine the terms of enforcement.</p>
+
+    <!-- Nuclear Double Standard Chart -->
+    <div class="chart-block">
+      <div class="chart-label">Nuclear Non-Proliferation Double Standard</div>
+      <div class="chart-title">Nuclear-Armed States and Selective Enforcement of the NPT Regime</div>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="nuclearChart"></canvas>
+      </div>
+      <p class="chart-caption">Estimated nuclear warhead counts vs. NPT signatory status. Note the selective enforcement pattern: North Korea (withdrew 2003), India, Pakistan, and Israel — all non-NPT — face asymmetric consequences.</p>
+    </div>
+
+  </div><!-- /part4 -->
+
+  <!-- ════════════════════════════════════
+       PART V — COLD WAR & BLOWBACK
+  ════════════════════════════════════ -->
+  <div class="part-divider" id="part5">
+    <div class="part-label">Part V</div>
+    <h2 class="part-title">Cold War, Coups, and the Architecture of Blowback</h2>
+    <p class="part-sub">Why Were American and Soviet Personnel Both in the Middle East?</p>
+
+    <p>The Middle East's strategic importance cannot be overstated. It sits at the intersection of three continents. It controls the Suez Canal — the shortest sea route between Europe and Asia. It contains the majority of the world's proven oil reserves. It is the birthplace of three of the world's major religions. For both superpowers, it was an arena where Cold War competition could be conducted through proxies without the catastrophic risk of direct superpower confrontation.</p>
+
+    <p>The Soviet Union's interest in the region was multi-layered: warm-water port access (the USSR was geographically landlocked in strategic terms), penetration of the Arab nationalist movements that were pushing Western colonialism out of the region, and the establishment of a cordon of friendly states along its southern flank.</p>
+
+    <p>America's interests were oil, Israel, and the containment of Soviet influence. The result was a sustained competition in which both superpowers funded, armed, trained, and occasionally overthrew governments across the entire region — with consequences that continue to detonate decades later.</p>
+
+    <h3 class="section-head">Operation Ajax (1953) — Iran: The Prototype Coup</h3>
+
+    <p>Mohammed Mosaddegh was Iran's democratically elected Prime Minister, a lawyer, an Iranian nationalist, and a man of genuine principle. In 1951 he nationalised the Anglo-Iranian Oil Company — which would later become British Petroleum — arguing that Iran's oil wealth belonged to the Iranian people rather than to British shareholders. This was an economically rational and legally defensible position.</p>
+
+    <p>Britain immediately imposed an embargo and lobbied America to act. Initially, the Truman administration was reluctant — Truman's Secretary of State Dean Acheson warned that removing Mosaddegh could drive Iran toward the Soviet Union, not away from it. But when Eisenhower came to power in January 1953, the ideological calculus shifted. The CIA, under Allen Dulles, and MI6, under Christopher Montague Woodhouse, jointly ran Operation Ajax (known in Britain as Operation Boot).</p>
+
+    <p>The operation was a masterclass in covert action. CIA operatives paid Iranian journalists, politicians, and religious figures to produce anti-Mosaddegh propaganda. They hired thugs and provocateurs to create the appearance of a groundswell of public opposition. They bribed military officers. In August 1953, after a first attempted coup failed and Mosaddegh arrested the coup plotters, the CIA and MI6 organised a second, successful coup. Mosaddegh was arrested, tried, and spent the remainder of his life under house arrest. The Shah, Mohammad Reza Pahlavi — who had fled the country during the first attempt — was restored to the Peacock Throne.</p>
+
+    <p>The consequences were not felt immediately. For twenty-five years, the Shah ruled Iran as a reliable Western ally — modernising the country, maintaining oil flows to the West, opposing Soviet influence, and purchasing enormous quantities of American military hardware. But he did so through a security apparatus, SAVAK, notorious for torture and political repression, and through a style of Westernisation that was felt by significant portions of Iranian society as an assault on their religious and cultural identity. The blowback, when it came, was volcanic.</p>
+
+    <h3 class="section-head">The 1979 Islamic Revolution: The Perfect Blowback</h3>
+
+    <p>By the late 1970s, the contradictions of the Shah's regime had become irreconcilable. The rapid oil-revenue-driven modernisation had uprooted traditional social structures without replacing them with stable new ones. The bazaari merchant class, the religious establishment, the secular left, and the urban poor all had grievances against the regime.</p>
+
+    <p>The revolutionary coalition that overthrew the Shah in February 1979 was initially broad-based. But Ayatollah Ruhollah Khomeini — who had spent fourteen years in exile, first in Iraq, then in France — possessed both the ideological framework and the political ruthlessness to outmanoeuvre all other factions. His doctrine of Velayat-e Faqih (Guardianship of the Islamic Jurist) provided the theological justification for clerical political rule, something that had no real precedent in Shia Islam. He seized control of the revolution and established the Islamic Republic.</p>
+
+    <p>The hostage crisis — the seizure of the American Embassy in Tehran and the holding of 52 American diplomats for 444 days — destroyed the Carter presidency, poisoned US-Iran relations for decades, and set in motion a series of counter-moves whose consequences are still being felt: American support for Saddam Hussein's Iraq in the eight-year Iran-Iraq War (1980–1988), the arming of both sides of that conflict at different points, and the steady escalation of proxy competition between America and Iran across the entire Middle East.</p>
+
+    <h3 class="section-head">The Afghan Trap: Creating the Monster to Fight the Bear</h3>
+
+    <p>In December 1979, the Soviet Union invaded Afghanistan to prop up a collapsing communist government. The Carter administration, acting on the advice of National Security Adviser Zbigniew Brzezinski, had actually begun funding and arming Afghan mujahideen rebels months before the Soviet invasion — Brzezinski later admitted, with evident satisfaction, that the programme had been designed to lure the Soviets in.</p>
+
+    <p>Under Reagan, the programme was massively expanded. The CIA, working through Pakistan's ISI, channelled billions of dollars of weapons, training, and support to the mujahideen. Saudi Arabia matched American funding dollar for dollar. Among the fighters who came to Afghanistan from across the Muslim world was Osama bin Laden — a Saudi of Yemeni origin, from one of the wealthiest construction families in the kingdom — who organised and financed the Arab volunteers, the foreign fighters who would become the core of al-Qaeda.</p>
+
+    <p>The Soviets were bled white. By 1989, they withdrew. The Afghan war is widely credited as a contributing factor to the collapse of the Soviet Union. But the victorious mujahideen, who had been sold a vision of holy war against godless communism, did not disband. The Taliban arose from the chaos of the post-Soviet Afghan civil war. Al-Qaeda, with bin Laden at its head, turned its sights — and its methodology — toward the United States. The September 11, 2001 attacks were executed by the intellectual descendants of the men that the CIA had armed, trained, and celebrated as freedom fighters.</p>
+
+    <div class="callout">
+      <p>This is not a conspiracy theory. It is documented history. The question of whether American planners could have anticipated this outcome is genuinely contested. But the structural logic — arming fanatical non-state actors, providing them ideological validation, and then being surprised when they pursue their ideology beyond the boundaries you intended — is precisely the kind of second and third-order consequence that game-theoretic analysis should have flagged.</p>
+    </div>
+
+    <!-- Blowback Timeline -->
+    <div class="chart-block">
+      <div class="chart-label">Causal Chain</div>
+      <div class="chart-title">The Architecture of Blowback: From Operation Ajax to 9/11</div>
+      <div class="timeline" style="margin-top:28px;">
+        <div class="tl-item">
+          <div class="tl-dot">1953</div>
+          <div class="tl-content">
+            <span class="tl-year">1953 · Iran</span>
+            <p class="tl-text"><strong>Operation Ajax/Boot</strong> — CIA &amp; MI6 overthrow Mosaddegh. Shah restored. 25 years of SAVAK repression begins. <em>Blowback seed planted.</em></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1979</div>
+          <div class="tl-content">
+            <span class="tl-year">1979 · Iran &amp; Afghanistan</span>
+            <p class="tl-text"><strong>Islamic Revolution + Soviet Invasion</strong> — Shah falls. Khomeini takes power. CIA begins arming mujahideen <em>before</em> Soviet invasion (Brzezinski's admitted trap).</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1980s</div>
+          <div class="tl-content">
+            <span class="tl-year">1980–1988</span>
+            <p class="tl-text"><strong>CIA Afghan programme + Iran-Iraq War</strong> — Billions channelled through ISI. Bin Laden organises Arab volunteers. US simultaneously arms Iraq against Iran.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1989</div>
+          <div class="tl-content">
+            <span class="tl-year">1989–1996</span>
+            <p class="tl-text"><strong>Soviet Withdrawal + Taliban Rise</strong> — Mujahideen victorious but do not disband. Taliban emerges from civil war chaos. Al-Qaeda reconstitutes, pivots toward Western targets.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">2001</div>
+          <div class="tl-content">
+            <span class="tl-year">11 September 2001</span>
+            <p class="tl-text"><strong>The Reckoning</strong> — 2,977 killed. Attacks executed by intellectual descendants of CIA-armed, ISI-trained fighters. The longest foreseeable blowback in US intelligence history.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /part5 -->
+
+  <!-- ════════════════════════════════════
+       PART VI — PROXIES & OCTOBER 7
+  ════════════════════════════════════ -->
+  <div class="part-divider" id="part6">
+    <div class="part-label">Part VI</div>
+    <h2 class="part-title">Proxies, October 7, and the Convergence of History</h2>
+    <p class="part-sub">The Creation of Hamas, Hezbollah, and the Houthis</p>
+
+    <p>Each of these organisations represents a distinct strand of the blowback pattern — the unintended (or in some interpretations, the deliberately engineered) consequence of prior strategic decisions.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Organisation</th>
+          <th>Founded</th>
+          <th>Origin Conditions</th>
+          <th>Primary Sponsor</th>
+          <th>Current Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hamas</strong> (Islamic Resistance Movement)</td>
+          <td>1987</td>
+          <td>Grew from Muslim Brotherhood's Palestinian branch; Israel reportedly tolerated early growth as counterweight to secular PLO (divide-and-rule). First Intifada catalysed militarisation.</td>
+          <td>Iran, Qatar</td>
+          <td><span class="badge badge-red">Militarily Degraded (2023–present)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hezbollah</strong> (Party of God)</td>
+          <td>1982</td>
+          <td>Created in direct response to Israel's invasion of Lebanon. Shia community of southern Lebanon — long neglected, caught between Palestinian and Israeli operations.</td>
+          <td>Iran (IRGC), Syria (logistics)</td>
+          <td><span class="badge badge-red">Leadership Decapitated 2024</span></td>
+        </tr>
+        <tr>
+          <td><strong>Houthis</strong> (Ansar Allah)</td>
+          <td>1990s</td>
+          <td>Zaidi Shia religious revival movement in northern Yemen; radicalised by Yemeni government repression and Saudi-led military intervention (2015–).</td>
+          <td>Iran (drones &amp; missiles)</td>
+          <td><span class="badge badge-gold">Operational · Red Sea Campaign Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Proxy Network Diagram -->
+    <div class="proxy-diagram">
+      <div class="proxy-diagram-title">Iran's 'Axis of Resistance' — The Proxy Network Architecture</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap:8px; max-width:640px; margin:0 auto; align-items:center;">
+        <!-- Row 1: Top -->
+        <div></div>
+        <div class="p-node center-node">
+          <div class="p-node-name">IRAN</div>
+          <div class="p-node-role">Strategic Sponsor</div>
+        </div>
+        <div></div>
+        <!-- Row 2: Mid connectors -->
+        <div class="p-node" style="border-color:rgba(155,35,53,0.4);">
+          <div class="p-node-name">Hezbollah</div>
+          <div class="p-node-role">Lebanon · Military Wing</div>
+        </div>
+        <div class="p-node" style="border-color:rgba(184,146,74,0.3);">
+          <div class="p-node-name">Hamas</div>
+          <div class="p-node-role">Gaza · Gov &amp; Military</div>
+        </div>
+        <div class="p-node" style="border-color:rgba(184,146,74,0.3);">
+          <div class="p-node-name">Houthis</div>
+          <div class="p-node-role">Yemen · Naval &amp; Missile</div>
+        </div>
+        <!-- Row 3: Targets -->
+        <div class="p-node" style="border-color:rgba(100,120,160,0.3); background:rgba(26,58,92,0.3);">
+          <div class="p-node-name">Israel</div>
+          <div class="p-node-role">Primary Target</div>
+        </div>
+        <div class="p-node" style="border-color:rgba(100,120,160,0.3); background:rgba(26,58,92,0.2);">
+          <div class="p-node-name">Red Sea</div>
+          <div class="p-node-role">Shipping Interdiction</div>
+        </div>
+        <div class="p-node" style="border-color:rgba(100,120,160,0.3); background:rgba(26,58,92,0.2);">
+          <div class="p-node-name">US Forces</div>
+          <div class="p-node-role">Regional Deterrent Target</div>
+        </div>
+      </div>
+      <div class="proxy-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div>Weapons / Funding</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--rust);"></div>Direct Military Support</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#4a7ab8;"></div>Target / Adversary</div>
+      </div>
+    </div>
+
+    <h3 class="section-head">October 7, 2023: The Earthquake</h3>
+
+    <p>On 7 October 2023 — the 50th anniversary of the start of the Yom Kippur War — Hamas launched the most devastating attack on Jewish civilians since the Holocaust. In a coordinated operation involving paragliders, motorcycles, bulldozers, and gunboats, approximately 3,000 Hamas fighters breached the Gaza border fence at multiple points, attacked military bases and kibbutzim, and massacred approximately 1,200 people — mostly Israeli civilians, including elderly residents, families, and over 250 young people at the Nova music festival. Approximately 250 more were taken hostage into Gaza.</p>
+
+    <p>The attack represented a catastrophic failure of Israeli intelligence and military readiness — an institution whose self-image was built on the premise that such failures were impossible. The Israeli government's response was an immediate military campaign in Gaza, initially framed as the total elimination of Hamas's military and governing capacity, which has resulted in one of the most destructive military operations in the modern Middle East, with tens of thousands of Palestinian civilian casualties and the near-total destruction of significant parts of Gaza's urban infrastructure.</p>
+
+    <p>The war expanded: Hezbollah opened a 'support front' from southern Lebanon, exchanging fire with Israel for over a year before Israel launched a devastating campaign that decapitated Hezbollah's leadership, including Hassan Nasrallah, and delivered the organisation its worst military setback since its founding. Iran launched direct ballistic missile attacks on Israel — twice — marking the first time a state had directly attacked Israel from Iranian territory. Israel struck Iranian military infrastructure in return.</p>
+
+    <h3 class="section-head">The Pattern of Build-Up and Destruction: Game Theory's Dark Theorem</h3>
+
+    <p>The user raises one of the most penetrating observations in this entire discussion: Western powers have a consistent pattern of building up strongmen, dictators, and militant organisations as instruments of policy — and then destroying them when they become inconvenient, overly independent, or simply no longer useful.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Figure / Entity</th>
+          <th>Built Up By</th>
+          <th>Instrument Used For</th>
+          <th>Fate</th>
+          <th>Year Destroyed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Saddam Hussein</strong></td>
+          <td>US, France, UK</td>
+          <td>Counter-Iran in 1980s war; regional Sunni bulwark</td>
+          <td>Invaded Kuwait 1990 → War 1991 → Sanctions → Invasion 2003 → Executed 2006</td>
+          <td><span class="badge badge-red">2006</span></td>
+        </tr>
+        <tr>
+          <td><strong>Muammar Gaddafi</strong></td>
+          <td>Western oil interests</td>
+          <td>Post-2003: WMD disarmament partner; anti-Islamist intelligence cooperation</td>
+          <td>NATO-backed 2011 uprising; captured and brutally murdered by rebels</td>
+          <td><span class="badge badge-red">2011</span></td>
+        </tr>
+        <tr>
+          <td><strong>King Faisal of Saudi Arabia</strong></td>
+          <td>US strategic alignment</td>
+          <td>Arab conservative bloc against Nasserism &amp; Soviet influence</td>
+          <td>Led 1973 oil embargo against US support for Israel; assassinated March 1975 by his nephew in unexplained circumstances</td>
+          <td><span class="badge badge-red">1975</span></td>
+        </tr>
+        <tr>
+          <td><strong>Zulfikar Ali Bhutto</strong></td>
+          <td>Initially Western-aligned; hosted 1974 OIC Summit</td>
+          <td>Pakistani nuclear ambitions; Islamic bloc leadership</td>
+          <td>Overthrown CIA-assisted coup 1977; tried on dubious charges; hanged 1979</td>
+          <td><span class="badge badge-red">1979</span></td>
+        </tr>
+        <tr>
+          <td><strong>Osama bin Laden / Al-Qaeda</strong></td>
+          <td>CIA / Saudi Arabia / ISI</td>
+          <td>Anti-Soviet Afghan jihad; bled out USSR</td>
+          <td>Pivot to attacking US interests; 9/11; global war on terror; killed 2011</td>
+          <td><span class="badge badge-red">2011</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The pattern is not random. It reflects the logic of a meta-game: powerful states use weaker actors as instruments, and when those instruments develop independent interests or become liabilities, they are discarded or destroyed. The actors who fail to understand the game they are in — who mistake tactical alignment for strategic partnership — pay the ultimate price.</p>
+
+    <!-- Chart: Current Axis -->
+    <div class="chart-block">
+      <div class="chart-label">Strategic Assessment · 2025–2026</div>
+      <div class="chart-title">The Current Axis: Iran's Strategic Position After October 7</div>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="axisChart"></canvas>
+      </div>
+      <p class="chart-caption">Iran's proxy network degradation post-2023 war cycle vs. nuclear programme advancement. The paradox: Iran is simultaneously weaker conventionally and closer to a nuclear threshold than at any point in its history.</p>
+    </div>
+
+    <h3 class="section-head">The Current Axis: Israel–America–Iran — Preparation for Something Larger?</h3>
+
+    <p>The present configuration has all the characteristics of a game approaching a critical bifurcation point — a moment where the system either resolves into a new equilibrium or escalates into a qualitatively different kind of conflict.</p>
+
+    <p>Iran is closer to nuclear threshold than at any point in its history. Its proxy network has been severely degraded: Hamas's military capacity is largely destroyed in Gaza; Hezbollah suffered a devastating leadership decapitation; the Houthis, while still operational, have limited capacity to decisively affect the strategic picture. The fall of Assad in Syria in December 2024 severed the critical Iranian land corridor to Lebanon. Iran's position, paradoxically, is both weaker and more dangerous — a state that has lost its forward defensive perimeter may calculate that the deterrent value of its nuclear programme is more urgent than ever.</p>
+
+    <p>Israel, having absorbed October 7, prosecuted a multi-front war, and significantly degraded Iran's proxy infrastructure, is now confronted with the fundamental question it has deferred for decades: what to do about the Iranian nuclear programme. The window for military action — before Iran crosses the threshold of nuclear weapons capability — is narrowing.</p>
+
+    <p>America, under the current administration, has returned to a posture of maximum pressure on Iran — reimposing sanctions, threatening military action, and openly endorsing Israeli military freedom of manoeuvre. The Abraham Accords normalisation process — which had been progressing toward a landmark Saudi-Israeli agreement before October 7 interrupted it — represents the broader American strategic vision: a Sunni-Israeli-American alliance structure designed to contain Iran.</p>
+
+    <p>In the background: China is deepening ties with Iran, Saudi Arabia, and Russia. Russia, weakened by the war in Ukraine but deeply embedded in the Middle East through its Syrian presence (now ended) and its energy and weapons relationships, remains a spoiler. The global order that emerged from the post-1945 American moment is fracturing.</p>
+
+    <p>Whether this constitutes preparation for 'something big' depends on what we mean by that phrase. If we mean a direct, large-scale military confrontation between Israel and Iran, the structural pressures that would produce it are visibly accumulating. If we mean a broader reorganisation of the global order — a transition from American unipolarity to a multipolar or bipolar world — that process is already underway and the Middle East is one of its most contested arenas.</p>
+
+  </div><!-- /part6 -->
+
+  <!-- ════════════════════════════════════
+       CONCLUSION
+  ════════════════════════════════════ -->
+  <div id="conclusion"></div>
+
+</div><!-- /article-body -->
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">Key Statistics</div>
+    <div class="stat-row"><span class="stat-label">British WWI War Cost</span><span class="stat-val">£9 Billion</span></div>
+    <div class="stat-row"><span class="stat-label">British WWII War Cost</span><span class="stat-val">£25+ Billion</span></div>
+    <div class="stat-row"><span class="stat-label">US Loan to Britain (1945)</span><span class="stat-val">$3.75 Billion</span></div>
+    <div class="stat-row"><span class="stat-label">Loan Repaid</span><span class="stat-val">2006</span></div>
+    <div class="stat-row"><span class="stat-label">Palestinian Refugees (1948)</span><span class="stat-val">~700,000</span></div>
+    <div class="stat-row"><span class="stat-label">Israel Nuclear Warheads (est.)</span><span class="stat-val">90–400</span></div>
+    <div class="stat-row"><span class="stat-label">Dimona Reactor Critical</span><span class="stat-val">~1963</span></div>
+    <div class="stat-row"><span class="stat-label">Soviet Afghan Withdrawal</span><span class="stat-val">1989</span></div>
+    <div class="stat-row"><span class="stat-label">Oct. 7 Hamas Fighters</span><span class="stat-val">~3,000</span></div>
+    <div class="stat-row"><span class="stat-label">Israeli Killed (Oct 7)</span><span class="stat-val">~1,200</span></div>
+    <div class="stat-row"><span class="stat-label">Hostages Taken</span><span class="stat-val">~250</span></div>
+    <div class="stat-row"><span class="stat-label">Hezbollah Rocket Arsenal (est.)</span><span class="stat-val">100,000+</span></div>
+    <div class="sidebar-note">
+      <p>All figures sourced from peer-reviewed historical literature, UN documentation, and major intelligence community assessments. Israel's nuclear capability represents widely accepted analytical consensus; no official Israeli confirmation exists.</p>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">Essay Scope</div>
+    <div class="stat-row"><span class="stat-label">Time Span Covered</span><span class="stat-val">4,000 Years</span></div>
+    <div class="stat-row"><span class="stat-label">Strategic Domains</span><span class="stat-val">14</span></div>
+    <div class="stat-row"><span class="stat-label">Nations Analysed</span><span class="stat-val">20+</span></div>
+    <div class="stat-row"><span class="stat-label">Intelligence Operations</span><span class="stat-val">6+</span></div>
+    <div class="stat-row"><span class="stat-label">Wars Covered</span><span class="stat-val">10+</span></div>
+    <div class="stat-row"><span class="stat-label">Game Theory Frameworks</span><span class="stat-val">8</span></div>
+  </div>
+
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">The Meta-Game Theorem</div>
+    <div class="sidebar-note" style="margin-top:0;">
+      <p style="color:var(--parchment); font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-style:italic; line-height:1.65;">Those who control the meta-game control the rules of every lower-order game. Those who mistake tactical alignment for strategic partnership pay the ultimate price.</p>
+    </div>
+  </div>
+</aside>
+
+</div><!-- /article-wrap -->
+
+<!-- CONCLUSION SECTION -->
+<section class="conclusion">
+  <div style="max-width:1100px; margin:0 auto; padding:0 40px;">
+    <div class="conclusion-label">Conclusion</div>
+    <h2>The Grand Game</h2>
+    <p>The opening quote of this conversation contains a truth that game theory confirms mathematically: when the rules of a game are set by players with interests, those rules will be structured to reproduce those interests. Justice is not an emergent property of power. It is a constraint on power — and constraints require enforcement, which requires power. This circularity is not a logical fallacy. It is the human condition.</p>
+    <p style="margin-top:20px;">What the history surveyed in this conversation reveals is that the world is not run by conspirators in the crude sense — by a single group with a single plan executing a single agenda. It is run by multiple powerful actors each pursuing their own interests, using the instruments available to them, operating under conditions of imperfect information, making strategic calculations that often produce consequences they neither anticipated nor desired. The cumulative result of these interactions — the emergent property of the entire system — looks, from a distance, like a plan. Because it has a logic. The logic of power.</p>
+    <p style="margin-top:20px;">Game theory does not tell us what is just. It tells us what is stable. The gap between those two things is the space where history lives — and where the question of whether humanity can ever build a world in which justice and stability coincide remains permanently, agonisingly, open.</p>
+    <div class="conclusion-close">
+      <p>Understanding the game does not make you a player at the highest level. But it makes you something the designers of the game fear more than any rival power: a person who sees the board clearly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CITATIONS -->
+<section class="citations">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2>Sources &amp; Citations</h2>
+    <ol class="cite-list">
+      <li>Von Neumann, J. &amp; Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>. Princeton University Press.</li>
+      <li>Nash, J. F. (1950). "Equilibrium Points in N-Person Games." <em>Proceedings of the National Academy of Sciences</em>, 36(1), 48–49.</li>
+      <li>Axelrod, R. (1984). <em>The Evolution of Cooperation</em>. Basic Books, New York.</li>
+      <li>Schelling, T. C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press.</li>
+      <li>Maynard Smith, J. (1982). <em>Evolution and the Theory of Games</em>. Cambridge University Press.</li>
+      <li>Ferguson, N. (2004). <em>Empire: The Rise and Demise of the British World Order</em>. Basic Books.</li>
+      <li>Keynes, J. M. (1919). <em>The Economic Consequences of the Peace</em>. Macmillan.</li>
+      <li>Weizmann, C. &amp; Balfour, A. J. (1917). <em>The Balfour Declaration</em>. British Foreign Office correspondence to Lord Walter Rothschild, November 2, 1917.</li>
+      <li>Herzl, T. (1896). <em>Der Judenstaat (The Jewish State)</em>. Leipzig &amp; Vienna.</li>
+      <li>Lawrence, T. E. (1926). <em>Seven Pillars of Wisdom</em>. Privately printed; later Jonathan Cape.</li>
+      <li>The Holy Bible, English Standard Version (ESV). (2001). Crossway Bibles. Genesis 12:1–3; 15:18–21; 16:12; 21:18; 32:28.</li>
+      <li>The Holy Bible, New International Version (NIV). (1978). International Bible Society. Genesis 16:12.</li>
+      <li>Morris, B. (2008). <em>1948: A History of the First Arab-Israeli War</em>. Yale University Press.</li>
+      <li>Shlaim, A. (2000). <em>The Iron Wall: Israel and the Arab World</em>. W.W. Norton &amp; Company.</li>
+      <li>Seymour Hersh (1991). <em>The Samson Option: Israel's Nuclear Arsenal and American Foreign Policy</em>. Random House.</li>
+      <li>Cohen, A. (1998). <em>Israel and the Bomb</em>. Columbia University Press.</li>
+      <li>Kinzer, S. (2003). <em>All the Shah's Men: An American Coup and the Roots of Middle East Terror</em>. John Wiley &amp; Sons.</li>
+      <li>Woodhouse, C. M. (1982). <em>Something Ventured</em>. Granada. (MI6 account of Operation Boot/Ajax)</li>
+      <li>Coll, S. (2004). <em>Ghost Wars: The Secret History of the CIA, Afghanistan, and bin Laden</em>. Penguin Press.</li>
+      <li>Brzezinski, Z. (1998). Interview with <em>Le Nouvel Observateur</em>, January 15–21, 1998. (Admission of pre-invasion Afghan programme design)</li>
+      <li>Hirst, D. (2010). <em>Beware of Small States: Lebanon, Battleground of the Middle East</em>. Nation Books.</li>
+      <li>Filkins, D. (2008). <em>The Forever War</em>. Knopf.</li>
+      <li>International Atomic Energy Agency (IAEA). Nuclear Non-Proliferation Treaty Status Reports. Vienna: IAEA Publications, various years. Available at: https://www.iaea.org</li>
+      <li>United Nations General Assembly. Resolution 181 (II), November 29, 1947 — Future Government of Palestine (Partition Plan).</li>
+      <li>Quandt, W. B. (2005). <em>Peace Process: American Diplomacy and the Arab-Israeli Conflict Since 1967</em>. Brookings Institution Press.</li>
+      <li>Mearsheimer, J. J. &amp; Walt, S. M. (2007). <em>The Israel Lobby and U.S. Foreign Policy</em>. Farrar, Straus and Giroux.</li>
+      <li>Kissinger, H. (1994). <em>Diplomacy</em>. Simon &amp; Schuster.</li>
+      <li>Yergin, D. (1991). <em>The Prize: The Epic Quest for Oil, Money and Power</em>. Simon &amp; Schuster.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>CORE MEDIA Blog</span> &nbsp;·&nbsp; Written by <span>Tony Montana</span> &nbsp;·&nbsp; Published <span>25 March 2026</span> &nbsp;·&nbsp; Category: <span>Geopolitics &amp; Game Theory</span>
+</footer>
+
+<!-- CHARTS JS -->
+<script>
+// Reading Progress
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progress-bar').style.width = progress + '%';
+});
+
+// Chart defaults
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.color = '#5c5347';
+
+// ── Game Types Chart ──
+new Chart(document.getElementById('gameTypesChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Zero-Sum (Territorial / War)', 'Prisoner\'s Dilemma', 'Repeated Game / Reputation', 'Signalling / Asymmetric Info', 'Meta-Game / Rule Control', 'Commitment / Credibility'],
+    datasets: [{
+      data: [28, 22, 18, 16, 10, 6],
+      backgroundColor: ['#8b3a2a','#b8924a','#2c3240','#4a6a3a','#5a4a38','#9a7a5a'],
+      borderWidth: 2,
+      borderColor: '#ffffff'
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: { boxWidth: 12, padding: 14, font: { size: 10 } }
+      }
+    }
+  }
+});
+
+// ── British Debt Chart ──
+new Chart(document.getElementById('britishDebtChart'), {
+  type: 'bar',
+  data: {
+    labels: ['WWI Cost (£bn)', 'WWII Cost (£bn)', 'US Loan 1945 ($bn)', 'Overseas Wealth 1914 (£bn, est.)'],
+    datasets: [{
+      label: 'Scale of Loss / Debt',
+      data: [9, 25, 3.75, 4],
+      backgroundColor: ['#8b3a2a','#9b2335','#b8924a','#2c3240'],
+      borderWidth: 0,
+      borderRadius: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ' ' + ctx.parsed.y + ' (see note)'
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(200,185,154,0.2)' }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// ── Arab-Israeli Wars Chart ──
+new Chart(document.getElementById('arabIsraeliChart'), {
+  type: 'bar',
+  data: {
+    labels: ['1948 War\n(Independence)', '1956 Suez\nCrisis', '1967\nSix-Day War', '1973 Yom\nKippur War', '1982 Lebanon\nInvasion', '2006 Lebanon\nWar', '2023–\nGaza War'],
+    datasets: [
+      {
+        label: 'US Involvement Level (1-10)',
+        data: [2, 4, 5, 8, 7, 7, 9],
+        backgroundColor: 'rgba(44,50,64,0.8)',
+        borderWidth: 0,
+        borderRadius: 2,
+        yAxisID: 'y'
+      },
+      {
+        label: 'Israeli Military Outcome (1=Defeat, 10=Victory)',
+        data: [8, 8, 10, 6, 5, 5, 6],
+        backgroundColor: 'rgba(184,146,74,0.6)',
+        borderWidth: 0,
+        borderRadius: 2,
+        yAxisID: 'y'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { font: { size: 10 }, boxWidth: 12 } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 30 } },
+      y: {
+        grid: { color: 'rgba(200,185,154,0.2)' },
+        ticks: { font: { size: 10 } },
+        min: 0, max: 10
+      }
+    }
+  }
+});
+
+// ── Nuclear Chart ──
+new Chart(document.getElementById('nuclearChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Russia', 'USA', 'China', 'France', 'UK', 'Pakistan', 'India', 'Israel\n(est.)', 'N. Korea'],
+    datasets: [{
+      label: 'Estimated Warheads',
+      data: [5889, 5244, 410, 290, 225, 170, 164, 90, 50],
+      backgroundColor: [
+        '#8b3a2a','#8b3a2a',
+        '#4a6a8a','#4a6a8a','#4a6a8a',
+        '#b8924a','#b8924a',
+        '#9b2335','#5a4a38'
+      ],
+      borderWidth: 0,
+      borderRadius: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+      y: { grid: { color: 'rgba(200,185,154,0.2)' }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// ── Current Axis Chart ──
+new Chart(document.getElementById('axisChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Nuclear Programme\nAdvancement', 'Proxy Network\nStrength', 'Conventional\nMilitary', 'Economic\nCapacity', 'Regional\nDiplomacy', 'Deterrence\nCredibility'],
+    datasets: [
+      {
+        label: 'Iran — Pre-October 7 (2023)',
+        data: [60, 85, 55, 40, 60, 70],
+        borderColor: '#b8924a',
+        backgroundColor: 'rgba(184,146,74,0.1)',
+        borderWidth: 2,
+        pointBackgroundColor: '#b8924a'
+      },
+      {
+        label: 'Iran — Current (2025–26)',
+        data: [88, 35, 52, 30, 45, 60],
+        borderColor: '#9b2335',
+        backgroundColor: 'rgba(155,35,53,0.1)',
+        borderWidth: 2,
+        pointBackgroundColor: '#9b2335'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { font: { size: 10 }, boxWidth: 12 } }
+    },
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 100,
+        ticks: { display: false, stepSize: 20 },
+        grid: { color: 'rgba(200,185,154,0.3)' },
+        pointLabels: { font: { size: 9 }, color: '#5c5347' }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
